@@ -3,14 +3,11 @@
 
 package rules
 
-import (
-	"os"
-	"testing"
-)
+import "os"
 
 // Upstream tests in this package assume the repository rule.json is always
 // loaded. Keep that assumption for them; the kd tests override it per test.
-func TestMain(m *testing.M) {
-	os.Setenv(TrustRepoRulesEnv, "1")
-	os.Exit(m.Run())
+// init rather than TestMain: upstream has its own TestMain in this package.
+func init() {
+	_ = os.Setenv(TrustRepoRulesEnv, "1")
 }
